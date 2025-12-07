@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HandBag Shop Page</title>
+    <link rel="stylesheet" href="index.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-light py-3">
+        <div class="container-fluid p-3" style="background-color: #F5BE00;">
+            <a class="navbar-brand fst-italic fs-3 text-white  " href="#">LUXE </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <form class="d-flex" role="search">
+                <input class="form-control me-2 rounded-4 border-dark" type="search" placeholder="Search your bags"
+                    aria-label="Search" /><i class='bx bx-search bx-rotate-90' style='color:#292929'></i>
+            </form>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto gap-4 fs-5 fw-semibold">
+                    <li class="nav-item"><a class="nav-link " href="Index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="Handbags_Shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Handbags_About.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Handbags_Product.html">Our Product</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="Handbags_Contact.html">Contact Us</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" class="btn fs-4 fw-bold" data-bs-toggle="modal"
+                        data-bs-target="#exampleModal">
+                        <i class='bx bxs-user-circle'></i>
+                    </button>
+                    <button class="btn fs-4 fw-bold" data-bs-toggle="modal" data-bs-target="#cartModal">
+                        <i class='bx bxs-cart-alt'></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Sign in</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Full name" aria-label="Username"
+                            aria-describedby="basic-addon1">
+                    </div>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Email" aria-label="Email"
+                            aria-describedby="basic-addon1">
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="checkChecked" checked>
+                        <label class="form-check-label" for="checkChecked">
+                            I understood the <span class="" style="color: Blue;">terms & policy</span>
+                        </label>
+                    </div>
+                    <div class="input-group mb-3 mt-4">
+                        <input type="text" class="form-control" style="background-color: lightgray;"
+                            placeholder="Create Account" aria-label="Email" aria-describedby="basic-addon1">
+                    </div>
+                    <div class=" border border-dark rounded-3 p-2">
+                        <i class='bx bxl-google' style='color:#2dba74'></i> Sign in with Google
+                    </div>
+                    <div class="mt-5">
+                        <p>Already have an account? <span class=" " style="color: red;">Log in</span></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Your Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="cartItemsContainer"></div>
+                <div class="modal-footer flex-column">
+                    <div class="d-flex justify-content-between w-100 fw-bold fs-5 mb-2">
+                        <span>Total</span>
+                        <span id="cartTotal">$0.00</span>
+                    </div>
+                    <p id="cartSavings" class="text-center text-success small mb-3"></p>
+                    <button class="btn btn-dark w-100 py-2" data-bs-toggle="modal" data-bs-target="#checkoutModal">
+                        Proceed to Checkout
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-uppercase">LUXE</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div style="background:#6f6460; color:#fff;" class="text-center py-2 fw-bold">
+                    Extra Discount Available at Payment Stop
+                </div>
+                <div class="modal-body">
+                    <div class="border-bottom pb-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold mb-0"><i class="bi bi-cart3"></i> Order Summary</h6>
+
+                            <button class="btn btn-light btn-sm" data-bs-toggle="collapse"
+                                data-bs-target="#orderSummary">
+                                ▼
+                            </button>
+                        </div>
+                        <div id="orderSummary" class="collapse mt-3">
+                            <p class="small text-muted">Your items will be displayed here…</p>
+                        </div>
+                        <div class="mt-3 d-flex">
+                            <input type="text" placeholder="Gift Card / Discount code" class="form-control me-2">
+                            <button class="btn btn-outline-dark">Apply</button>
+                        </div>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-3">Contact Details</h6>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <div class="d-flex">
+                                <select class="form-select me-2" style="max-width:100px;">
+                                    <option>+91</option>
+                                    <option>+1</option>
+                                    <option>+44</option>
+                                    <option>+61</option>
+                                </select>
+
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <div class="container text-center mt-5">
+                        <button class="btn btn-dark btn-lg" data-bs-toggle="modal" data-bs-target="#checkoutModal1">
+                            Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="checkoutModal1" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">LUXE - Shipping & Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <h6><strong>Order Summary</strong></h6>
+                    <p>Total Amount: <strong>₹3,499.00</strong></p>
+                    <label class="form-label"><strong>Gift Card / Discount Code</strong></label>
+                    <div class="input-group mb-3">
+                        <input type="text" id="discountCode" class="form-control" placeholder="Enter code">
+                        <button class="btn btn-dark" onclick="applyDiscount()">Apply</button>
+                    </div>
+                    <p id="discountMsg" class="text-success small"></p>
+
+                    <h6 class="mt-3"><strong>Payment Methods</strong></h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentMethod" value="cod">
+                        <label class="form-check-label">Pay on Delivery (Cash on Delivery)</label>
+                    </div>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="radio" name="paymentMethod" value="card">
+                        <label class="form-check-label">Credit / Debit Card</label>
+                    </div>
+                    <div id="cardDetails" class="mt-3 d-none">
+                        <label class="form-label">Card Number</label>
+                        <input type="text" class="form-control" placeholder="XXXX XXXX XXXX XXXX">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-dark" onclick="processPayment()">Pay ₹3,499.00</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-md-6 p-0">
+                <div class="deal-left">
+                    <img src="Images/Handbag5.jpg" class="" alt="model">
+
+                    <div class="deal-text">
+                        <h4 class="fw-light">Get Up To</h4>
+                        <h1 class="fw-bold display-3">60%</h1>
+                        <h4 class="fw-light">Off</h4>
+
+                        <a href="#" class="yellow-btn mt-3">Shop now →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 bg-light p-5">
+
+                <div class="text-center mb-5">
+                    <h4 class="fw-bold text-secondary">Additionally Save $250/- ON<br>ORDERS Over $2990/-</h4>
+
+                    <div class="position-relative d-inline-block mt-4">
+                        <span class="scissor">✂</span>
+                        <div class="coupon-box">
+                            <small class="text-muted">Use this code</small>
+                            <h3 class="fw-bold mt-1">BAGGIT220</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <h4 class="fw-bold text-secondary">Additionally Save $250/- ON<br>ORDERS Over $2990/-</h4>
+
+                    <div class="position-relative d-inline-block mt-4">
+                        <span class="scissor">✂</span>
+                        <div class="coupon-box">
+                            <small class="text-muted">Use this code</small>
+                            <h3 class="fw-bold mt-1">BAGGIT550</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container my-4">
+        <div class="row align-items-end">
+            <div class="col-md-6">
+                <h2 class="fw-bold">Up to 60% off Sale</h2>
+                <h5 class="fw-semibold mt-2">Handbags 9 Products</h5>
+            </div>
+            <div class="col-md-6 d-flex justify-content-md-end mt-3 mt-md-0">
+                <div class="custom-select-box">
+                    <span class="border-dark">Best Sellers</span>
+                    <span class="custom-select-arrow">▲</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4">
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="price-filter-box mb-4">
+                    <h5 class="fw-bold">Price</h5>
+
+                    <div class="form-check">
+                        <input class="form-check-input price-filter" type="radio" name="price" value="500-1000">
+                        <label class="form-check-label">₹500 – ₹1000</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input price-filter" type="radio" name="price" value="1500-1800">
+                        <label class="form-check-label">₹1500 – ₹1800</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input price-filter" type="radio" name="price" value="2000-2250">
+                        <label class="form-check-label">₹2000 – ₹2250</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input price-filter" type="radio" name="price" value="2250-3225">
+                        <label class="form-check-label">₹2250 – ₹3225</label>
+                    </div>
+
+
+                </div>
+                <div class="price-filter-box mb-4">
+                    <h5 class="fw-bold">Material</h5>
+
+                    <div class="form-check">
+                        <input class="form-check-input material-filter" type="checkbox" value="leather">
+                        <label class="form-check-label">Leather</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input material-filter" type="checkbox" value="pu">
+                        <label class="form-check-label">PU Leather</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input material-filter" type="checkbox" value="canvas">
+                        <label class="form-check-label">Canvas</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input material-filter" type="checkbox" value="nylon">
+                        <label class="form-check-label">Nylon</label>
+                    </div>
+                </div>
+                <div class="price-filter-box mb-4">
+                    <h5 class="fw-bold">Color</h5>
+
+                    <div class="form-check">
+                        <input class="form-check-input color-filter" type="checkbox" value="blue">
+                        <label class="form-check-label">Blue</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input color-filter" type="checkbox" value="black">
+                        <label class="form-check-label">Black</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input color-filter" type="checkbox" value="brown">
+                        <label class="form-check-label">Brown</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input color-filter" type="checkbox" value="pink">
+                        <label class="form-check-label">Pink</label>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary btn-sm mt-3 w-100" id="clearFilter">Clear Filters</button>
+
+            </div>
+
+            <div class="col-md-9">
+                <div class="row" id="productList">
+                    <div class="col-md-6 mb-4 product" data-price="1120" data-material="leather" data-color="blue">
+                        <div class="product-card p-3">
+                            <img src="Images/shop1.jpg" class="w-75" alt="Habdbag">
+                            <h6 class="mt-3">Bulu Leather Bag</h6>
+                            <div>
+                                <span class="price">₹1,120</span>
+                                <span class="old-price">₹1160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 product" data-price="960" data-material="leather" data-color="blue">
+                        <div class="product-card p-3">
+                            <img src="Images/shop2.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Bulu Leather Bag</h6>
+                            <div>
+                                <span class="price">₹960</span>
+                                <span class="old-price">₹1160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 product" data-price="2250" data-material="leather" data-color="blue">
+                        <div class="product-card p-3">
+                            <img src="Images/shop3.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Bulu Leather Bag</h6>
+                            <div>
+                                <span class="price">₹560</span>
+                                <span class="old-price">₹1600</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 product" data-price="2250" data-material="canvas" data-color="grey">
+                        <div class="product-card p-3">
+                            <img src="Images/shop4.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Bulu Leather Bag</h6>
+                            <div>
+                                <span class="price">₹890</span>
+                                <span class="old-price">₹1600</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 product" data-price="960" data-material="leather" data-color="brown"> >
+                        <div class="product-card p-3">
+                            <img src="Images/shop5.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Brown Bag</h6>
+                            <div>
+                                <span class="price">₹960</span>
+                                <span class="old-price">₹1600</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="960" data-material="leather" data-color="brown">
+                        <div class="product-card p-3">
+                            <img src="Images/shop6.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Brown Bag</h6>
+                            <div>
+                                <span class="price">₹960</span>
+                                <span class="old-price">₹1600</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="canvas" data-color="brown">
+                        <div class="product-card p-3">
+                            <img src="Images/shop7.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Brown Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="suede" data-color="brown">
+                        <div class="product-card p-3">
+                            <img src="Images/shop8.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Brown Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="leather" data-color="black">
+                        <div class="product-card p-3">
+                            <img src="Images/shop9.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Black Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="suede" data-color="black">
+                        <div class="product-card p-3">
+                            <img src="Images/shop10.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Black Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="leather" data-color="black">
+                        <div class="product-card p-3">
+                            <img src="Images/shop11.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Gucci duffle Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="leather" data-color="black">
+                        <div class="product-card p-3">
+                            <img src="Images/shop12.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Gucci duffle Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="leather" data-color="pink">
+                        <div class="product-card p-3">
+                            <img src="Images/shop13.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Pink Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="leather" data-color="pink">
+                        <div class="product-card p-3">
+                            <img src="Images/shop14.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Pink Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="leather" data-color="pink">
+                        <div class="product-card p-3">
+                            <img src="Images/shop15.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Gucci duffle Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4 product" data-price="2020" data-material="leather" data-color="pink">
+                        <div class="product-card p-3">
+                            <img src="Images/shop16.jpg" class="w-75" alt="HandBag">
+                            <h6 class="mt-3">Gucci duffle Bag</h6>
+                            <div>
+                                <span class="price">₹2,020</span>
+                                <span class="old-price">₹2160</span>
+                            </div>
+                            <button class="btn btn-warning btn-sm mt-2">Add to cart</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer py-5 mt-4" style="background-color: black">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-5">
+                    <h3 class="navbar-brand fw-bold fst-italic fs-2" style="color: #F5BE00;" href="#">LUXE</h3><br>
+                    <p class="text-white">Discover our curated collection of<br>
+                        handcrafted luxury handbags, where Italian<br>
+                        craftsmanship meets contemporary design.</p>
+                    <p class="text-white mt-4 fs-2">
+                        <i class='bx bxl-facebook-square'></i>
+                        <i class='bx bxl-instagram'></i>
+                        <i class='bx bxl-twitter'></i>
+                        <i class='bx bxl-linkedin-square'></i>
+                    </p>
+                </div>
+
+                <div class="col-md-2 mt-5">
+                    <a href="#" class="text-decoration-none text-white ">About us</a><br>
+                    <a href="#" class="text-decoration-none text-white">Shop</a><br>
+                    <a href="#" class="text-decoration-none text-white">Our Product</a><br>
+                    <a href="#" class="text-decoration-none text-white">Contact us</a><br>
+                </div>
+
+                <div class="col-md-2 mt-5">
+                    <a href="#" class="text-decoration-none text-white">Support</a><br>
+                    <a href="#" class="text-decoration-none text-white">Knowledge</a><br>
+                    <a href="#" class="text-decoration-none text-white">Base</a><br>
+                    <a href="#" class="text-decoration-none text-white">Live chat</a><br>
+                </div>
+                <div class="col-md-2 mt-5">
+                    <a href="#" class="text-decoration-none text-white">Jobs</a><br>
+                    <a href="#" class="text-decoration-none text-white">Our Team</a><br>
+                    <a href="#" class="text-decoration-none text-white">Leadership</a><br>
+                    <a href="#" class="text-decoration-none text-white">Privacy Policy</a><br>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-7">
+                    <p class="text-white"> © 2024 by Luxe. All rights reserved.</p>
+                </div>
+                <div class="col-md-2">
+                    <a href="#" class="text-decoration-none text-white">Terms & Conditions</a><br>
+                </div>
+                <div class="col-md-2">
+                    <a href="#" class="text-decoration-none text-white">Privacy Policy</a><br>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="Handbag_shop.js"></script>
+     <script src="Handbags_Cart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
